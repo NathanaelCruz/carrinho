@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Compras",
-    "slug": "compras",
-    "scheme": "compras",
+    "name": "Carrinhô",
+    "slug": "carrinho",
+    "scheme": "carrinho",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -12,9 +12,9 @@
       "android"
     ],
     "android": {
-      "package": "com.pessoal.compras",
+      "package": "com.pessoal.carrinho",
       "adaptiveIcon": {
-        "backgroundColor": "#F4EFE4",
+        "backgroundColor": "#A9671A",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -24,7 +24,15 @@
     "plugins": [
       "expo-sqlite",
       "expo-router",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F4EFE4",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ]
     ],
     "extra": {
       "router": {}

@@ -44,6 +44,7 @@ export const fontes = {
   corpoHeavy: 'Rubik_800ExtraBold',
   corpoBlack: 'Rubik_900Black',
   mono: 'JetBrainsMono_300Light',
+  logo: 'PermanentMarker_400Regular', // só no logotipo (regra 13 do Nanquim)
 } as const;
 
 export const tamanho = { grito: 96, display: 64, h1: 40, h2: 28, h3: 20, body: 16, small: 14, label: 12 } as const;
