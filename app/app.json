@@ -35,7 +35,11 @@
       ]
     ],
     "extra": {
-      "router": {}
-    }
+      "router": {},
+      "eas": {
+        "projectId": "2293af84-637d-40db-b33c-725b53bf7d79"
+      }
+    },
+    "owner": "talecross2023"
   }
 }
