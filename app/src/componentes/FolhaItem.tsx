@@ -10,11 +10,15 @@ import { Botao, Campo, Folha, s } from './ui';
 
 type Fontes = { historico: Referencia[][]; catalogo: Referencia[] };
 
-/** Adicionar (item = null) ou editar um item. Avisa o pai com uma mensagem quando algo muda. */
-export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
+/**
+ * Adicionar (item = null) ou editar um item. Avisa o pai com uma mensagem quando algo muda.
+ * modo "valor": edição rápida, só quantidade e valor unitário (sem nome, sem excluir).
+ */
+export function FolhaItem({ visivel, lista, item, modo = 'tudo', onFechar, onMudou }: {
   visivel: boolean;
   lista: Lista;
   item: Item | null;
+  modo?: 'tudo' | 'valor';
   onFechar: () => void;
   onMudou: (aviso?: string) => void;
 }) {
@@ -44,6 +48,7 @@ export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
   const precoNum = preco ? paraCentavos(preco) : null;
   const subtotal = Math.round((qtdNum ?? 0) * (precoNum ?? 0));
   const podeSalvar = !!nome.trim() && qtdNum != null;
+  const soValor = modo === 'valor' && !!item;
 
   function escolher(r: Referencia) {
     setNome(r.nome);
@@ -72,8 +77,8 @@ export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
   }
 
   return (
-    <Folha visivel={visivel} titulo={item ? 'editar item' : 'novo item'} onFechar={onFechar}>
-      <View style={{ gap: 6 }}>
+    <Folha visivel={visivel} titulo={soValor ? item.nome : item ? 'editar item' : 'novo item'} onFechar={onFechar}>
+      {soValor ? null : <View style={{ gap: 6 }}>
         <Campo rotulo="Nome" value={nome} onChangeText={setNome} placeholder="ex.: arroz 5kg" autoCapitalize="sentences" autoCorrect={false} autoFocus={!item} />
         {sugestoes.length ? (
           <View style={st.sugestoes}>
@@ -91,7 +96,7 @@ export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
             ))}
           </View>
         ) : null}
-      </View>
+      </View>}
 
       <View style={{ flexDirection: 'row', gap: espaco[3] }}>
         <View style={{ flex: 1, gap: 6 }}>
@@ -106,7 +111,7 @@ export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
             </Pressable>
           </View>
         </View>
-        <Campo rotulo="Valor unitário" dinheiro value={preco} onChangeText={setPreco} estilo={{ flex: 1 }} />
+        <Campo rotulo="Valor unitário" dinheiro value={preco} onChangeText={setPreco} estilo={{ flex: 1 }} autoFocus={soValor} selectTextOnFocus />
       </View>
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -125,7 +130,7 @@ export function FolhaItem({ visivel, lista, item, onFechar, onMudou }: {
         </View>
       ) : (
         <View style={{ flexDirection: 'row', gap: espaco[2] }}>
-          {item ? <Botao variante="perigo" icone="trash-2" acessibilidade="Excluir item" onPress={() => setConfirmar(true)} /> : null}
+          {item && !soValor ? <Botao variante="perigo" icone="trash-2" acessibilidade="Excluir item" onPress={() => setConfirmar(true)} /> : null}
           <Botao rotulo={item ? 'Salvar' : 'Adicionar'} largo desativado={!podeSalvar} onPress={salvar} />
         </View>
       )}
