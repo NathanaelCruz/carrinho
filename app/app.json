@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Compras",
+    "slug": "compras",
+    "scheme": "compras",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4EFE4",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "com.pessoal.compras",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EFE4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-router",
+      "expo-font"
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}
